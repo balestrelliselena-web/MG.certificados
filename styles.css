@@ -90,9 +90,18 @@ a.hit-area {
     background: linear-gradient(to bottom, #01b5eb, #f6831d);
   }
   body:has(.screen:not(#inicio, #companias, [hidden])) {
-    background: linear-gradient(to bottom, var(--header-blue, #01a8e9) 169px, #f3f0eb 169px);
+    background: #02608b;
   }
-  body:has(#rio-uruguay:not([hidden])) { --header-blue: #01b5eb; }
+  .screen:not(#inicio, #companias)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 100vw;
+    height: 169px;
+    transform: translateX(-50%);
+    background-color: inherit;
+  }
 
   .screen {
     overflow: visible;
@@ -101,7 +110,25 @@ a.hit-area {
   body { overflow-x: clip; }
   #inicio { background: transparent; }
 
-  .screen > :is(.layer-35, .layer-51) {
+  /* Use the original rectangle for the transition across the whole viewport. */
+  .screen > :is(.layer-49, .layer-81, .layer-119, .layer-139, .layer-174) {
+    height: auto;
+    bottom: 0;
+  }
+
+  .screen > [data-name^="REDPAS"] {
+    top: auto;
+    bottom: 0;
+    height: clamp(291px, 25vw, 440px);
+    mask-image: linear-gradient(to bottom, transparent, black 64px);
+    pointer-events: none;
+  }
+  .screen > [data-name^="REDPAS"] > img {
+    object-fit: cover;
+    object-position: center bottom;
+  }
+
+  .screen > :is(.layer-35, .layer-51, .layer-49, .layer-81, .layer-119, .layer-139, .layer-174, [data-name^="REDPAS"]) {
     left: 50%;
     width: 100vw;
     transform: translateX(-50%);
