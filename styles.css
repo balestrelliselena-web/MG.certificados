@@ -81,3 +81,147 @@ a.hit-area {
   font-size: 16px;
 }
 #company-toggle[aria-expanded="true"] img { transform: rotate(180deg); }
+
+/* The original Figma frames retain their geometry at smaller widths. */
+.screen { width: 390px; zoom: var(--mobile-scale, 1); }
+.insurer-content { display: contents; }
+
+@media (min-width: 800px) {
+  #app { width: 100%; }
+  .screen { width: 100%; zoom: 1; }
+
+  #inicio {
+    --intro-height: clamp(570px, 100svh, 800px);
+    --intro-column: min(23vw, 330px);
+    height: calc(var(--intro-height) + 440px);
+  }
+  #inicio [data-node-id="2011:29"] {
+    top: calc(var(--intro-height) * .39);
+    left: calc(50% - var(--intro-column));
+    width: min(36vw, 468px);
+    height: auto;
+    aspect-ratio: 3;
+  }
+  #inicio .typewriter {
+    left: calc(50% + var(--intro-column));
+    width: min(40vw, 530px);
+    height: auto;
+  }
+  #inicio [data-node-id="1:6"] {
+    top: calc(var(--intro-height) * .29);
+    font-size: clamp(55px, 6vw, 95px);
+  }
+  #inicio [data-node-id="1:18"] {
+    top: calc(var(--intro-height) * .29 + clamp(80px, 9vw, 128px));
+    font-size: clamp(24px, 3vw, 39px);
+  }
+  #inicio .intro-arrow {
+    top: calc(var(--intro-height) - 120px);
+    bottom: auto;
+    height: 55px;
+  }
+  #inicio [data-node-id="2001:6"] {
+    left: 0;
+    width: min(100%, 1060px);
+    height: auto;
+    aspect-ratio: 554 / 291;
+    opacity: .65;
+  }
+  #inicio [data-node-id="1:19"] {
+    top: calc(var(--intro-height) + 72px);
+    width: min(75vw, 600px);
+    height: auto;
+    font-size: 24px;
+  }
+  #inicio [data-node-id="1:71"] > :is(.link-target, [data-node-id="1:17"]) {
+    top: calc(var(--intro-height) + 188px) !important;
+  }
+  #inicio [data-node-id="1:16"] { top: calc(var(--intro-height) + 194px); }
+  #integrante-redpas { top: calc(var(--intro-height) + 320px); }
+  #inicio [data-node-id="2001:8"] { top: calc(var(--intro-height) + 338px); }
+  #inicio [data-node-id="2001:7"] { top: calc(var(--intro-height) + 337px); }
+
+  #companias {
+    --menu-offset: min(21vw, 305px);
+    height: max(700px, 100svh);
+  }
+  #companias [data-node-id="4002:43"] {
+    left: calc(50% - var(--menu-offset));
+    top: 197px;
+    width: 198px;
+    height: 190px;
+  }
+  #companias [data-node-id="1:11"] {
+    left: calc(50% + var(--menu-offset));
+    top: 142px;
+    transform: translateX(-50%);
+    font-size: clamp(24px, 3vw, 38px);
+  }
+  #company-toggle, #company-list {
+    left: calc(50% + var(--menu-offset));
+    width: min(43vw, 560px);
+  }
+  #company-toggle { top: 214px; height: 50px; }
+  #company-toggle [data-node-id="I1:67;1:38"] { top: 50%; transform: translateY(-50%); color: #f3f0eb; }
+  #company-list {
+    top: 277px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  #company-list a { height: 47px; padding-inline: 15px; }
+  #companias .layer-29 { left: 9%; top: auto; bottom: -115px; }
+  #companias .layer-32 { left: 93%; top: auto; bottom: 56px; }
+  #companias .layer-35 { width: 100%; top: auto; bottom: 0; }
+  #companias [aria-label="Volver"] {
+    left: 50%;
+    transform: translateX(-50%);
+    top: auto;
+    bottom: 25px;
+  }
+
+  .insurer-screen {
+    --column-shift: min(42vw, 560px);
+    height: max(var(--screen-height), 100svh);
+    background-image: linear-gradient(to bottom, transparent 169px, #f3f0eb 169px);
+  }
+  .insurer-screen::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 131px;
+    background: linear-gradient(to bottom, #f3f0eb63, #02608b);
+  }
+  .insurer-content {
+    display: block;
+    position: relative;
+    width: 390px;
+    height: var(--screen-height);
+    margin-inline: auto;
+    left: calc(var(--column-shift) / 2);
+  }
+  .insurer-content > [data-name^="REDPAS"] {
+    left: auto;
+    right: 0;
+    translate: -55% 0;
+    pointer-events: none;
+  }
+  .insurer-content > .insurer-logo {
+    left: calc(50% - var(--column-shift));
+    top: 84px;
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+  .insurer-content > [aria-label="Volver"] {
+    left: calc(50% - var(--column-shift));
+    top: 411px;
+    transform: translateX(-50%);
+    background: #02608b;
+    border-radius: 50%;
+    width: 54px;
+    height: 54px;
+  }
+  .insurer-content > [aria-label="Volver"] img { inset: 11px; width: 32px; height: 32px; }
+  .insurer-content > :is(.layer-49, .layer-51, .layer-81, .layer-119, .layer-139, .layer-174) { display: none; }
+}
+
+/* Match the revised background and bottom alignment in CERTIF-MG. */
+#sancor [data-node-id="4002:72"] { height: 728px; }
