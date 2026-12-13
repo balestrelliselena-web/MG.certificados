@@ -15,7 +15,10 @@ function setCompanyList(open) {
 function fitScreen() {
   // Preserve the Figma frame geometry when the viewport is narrower than 390 px.
   const zoom = Math.min(1, document.documentElement.clientWidth / 390);
-  document.getElementById("app").style.setProperty("--mobile-scale", zoom);
+  for (const screen of screens) {
+    screen.style.width = "390px";
+    screen.style.zoom = zoom;
+  }
 }
 
 function showRoute() {
