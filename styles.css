@@ -89,10 +89,10 @@ a.hit-area {
   body:has(#inicio:not([hidden])) {
     background: linear-gradient(to bottom, #01b5eb, #f6831d);
   }
-  body:has(.screen:not(#inicio, #companias, [hidden])) {
+  body:has(.screen:not(#inicio, [hidden])) {
     background: #02608b;
   }
-  .screen:not(#inicio, #companias)::before {
+  .screen:not(#inicio)::before {
     content: "";
     position: absolute;
     top: 0;
@@ -102,6 +102,8 @@ a.hit-area {
     transform: translateX(-50%);
     background-color: inherit;
   }
+
+  .screen#companias::before { height: 100%; }
 
   .screen {
     overflow: visible;
@@ -116,7 +118,7 @@ a.hit-area {
     bottom: 0;
   }
 
-  .screen > [data-name^="REDPAS"] {
+  .screen > [data-name^="REDPAS"], #companias > .layer-28 {
     top: auto;
     bottom: 0;
     height: 25vw;
@@ -125,12 +127,14 @@ a.hit-area {
     opacity: 1;
     pointer-events: none;
   }
+  #companias > .layer-28 { display: block; }
   #inicio > [data-name^="REDPAS"] {
     background-image: url("./assets/conexiones-inicio.webp");
   }
-  .screen > [data-name^="REDPAS"] > img { display: none; }
+  .screen > [data-name^="REDPAS"] > img, #companias > .layer-28 > div { display: none; }
 
-  .screen > :is(.layer-35, .layer-51, .layer-49, .layer-81, .layer-119, .layer-139, .layer-174, [data-name^="REDPAS"]) {
+  .screen > :is(.layer-35, .layer-51, .layer-49, .layer-81, .layer-119, .layer-139, .layer-174, [data-name^="REDPAS"]),
+  #companias > .layer-28 {
     left: 50%;
     width: 100vw;
     transform: translateX(-50%);
