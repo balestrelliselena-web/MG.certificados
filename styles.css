@@ -119,14 +119,16 @@ a.hit-area {
   .screen > [data-name^="REDPAS"] {
     top: auto;
     bottom: 0;
-    height: clamp(291px, 25vw, 440px);
-    mask-image: linear-gradient(to bottom, transparent, black 64px);
+    height: 25vw;
+    background: url("./assets/conexiones-companias.webp") center bottom / 100% auto no-repeat;
+    filter: none;
+    opacity: 1;
     pointer-events: none;
   }
-  .screen > [data-name^="REDPAS"] > img {
-    object-fit: cover;
-    object-position: center bottom;
+  #inicio > [data-name^="REDPAS"] {
+    background-image: url("./assets/conexiones-inicio.webp");
   }
+  .screen > [data-name^="REDPAS"] > img { display: none; }
 
   .screen > :is(.layer-35, .layer-51, .layer-49, .layer-81, .layer-119, .layer-139, .layer-174, [data-name^="REDPAS"]) {
     left: 50%;
