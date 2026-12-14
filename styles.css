@@ -140,3 +140,9 @@ a.hit-area {
     transform: translateX(-50%);
   }
 }
+
+.emergency-title {
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+}

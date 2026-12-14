@@ -91,10 +91,12 @@ async function animateIntro() {
 
 toggle.addEventListener("click", () => setCompanyList(companies.hidden));
 arrow.addEventListener("click", event => {
-  if (location.hash === "#integrante-redpas") {
-    event.preventDefault();
-    showRoute();
-  }
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+  // Update the fragment without triggering the browser's instant anchor jump.
+  event.preventDefault();
+  if (location.hash !== arrow.hash) history.pushState(null, "", arrow.hash);
+  showRoute();
 });
 window.addEventListener("hashchange", showRoute);
 window.addEventListener("resize", fitScreen);
